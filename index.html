@@ -147,14 +147,17 @@ h2{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-bottom:24px}
 .ci{text-align:center;padding:60px 32px;max-width:600px;margin:0 auto}
 footer{text-align:center;padding:24px;border-top:1px solid var(--b);font-size:10px;color:var(--m)}
 /* ── BADGE "Made by Souanpt HUB" (style Framer) ── */
-.made{position:fixed;bottom:16px;right:16px;z-index:200;display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px rgba(0,0,0,.35);font-size:11px;font-weight:700;color:#f0ece4;text-decoration:none;transition:transform .2s,box-shadow .2s;font-family:'Syne',system-ui,sans-serif}
+/* 3.31.1 : badge et bouton son rangés côte à côte dans .dock (avant : deux éléments fixes positionnés au pixel, le son passait par-dessus le badge). */
+.dock{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;align-items:center;gap:8px;pointer-events:none}.dock>*{pointer-events:auto}
+.made{display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px rgba(0,0,0,.35);font-size:11px;font-weight:700;color:#f0ece4;text-decoration:none;transition:transform .2s,box-shadow .2s;font-family:'Syne',system-ui,sans-serif}
 .made:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .made .mic{width:18px;height:18px;border-radius:5px;background:var(--a);display:inline-flex;align-items:center;justify-content:center;color:var(--on-a);font-size:11px;flex-shrink:0}
 .made b{color:var(--a)}
-.site-sound{position:fixed;bottom:16px;right:190px;z-index:201;min-width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.82);color:#f0ece4;cursor:pointer;font-size:16px;backdrop-filter:blur(14px)}
+.site-sound{flex-shrink:0;min-width:37px;height:37px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,10,10,.82);color:#f0ece4;cursor:pointer;font-size:16px;backdrop-filter:blur(14px)}
 .site-sound:hover{color:var(--a);border-color:var(--a)}
-@media(max-width:640px){.made{bottom:12px;right:12px;padding:6px 10px 6px 8px;font-size:10px}}
-@media(max-width:640px){.site-sound{bottom:12px;right:167px}}
+@media(max-width:640px){.dock{right:12px;bottom:12px}.made{padding:6px 10px 6px 8px;font-size:10px}}
+@media(max-width:420px){.made{font-size:0;gap:0;padding:6px}.made .mic{font-size:11px}}
+@media(max-width:640px){.site-sound{min-width:32px;height:32px;font-size:14px}}
 @keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fuo{from{opacity:0}to{opacity:1}}
 .pc{animation:fuo 0.42s ease both}.pc:nth-child(1){animation-delay:0s}.pc:nth-child(2){animation-delay:0.05s}.pc:nth-child(3){animation-delay:0.1s}.pc:nth-child(4){animation-delay:0.15000000000000002s}.pc:nth-child(5){animation-delay:0.2s}.pc:nth-child(6){animation-delay:0.25s}.pc:nth-child(7){animation-delay:0.30000000000000004s}.pc:nth-child(8){animation-delay:0.35000000000000003s}.pc:nth-child(9){animation-delay:0.4s}.pc:nth-child(10){animation-delay:0.45s}.pc:nth-child(11){animation-delay:0.5s}.pc:nth-child(12){animation-delay:0.55s}
@@ -525,8 +528,7 @@ html{scrollbar-width:none!important;-ms-overflow-style:none}html::-webkit-scroll
     <footer>© 2026 FOLIO · <span style="color:var(--a)">●</span> souanpt.hub</footer>
   </main>
 </div>
-<a class="made" href="https://souanptjub.pages.dev/" target="_blank" rel="noopener" title="Créé avec Souanpt HUB — clique pour découvrir"><span class="mic">✳</span>Made by <b>Souanpt&nbsp;HUB</b></a>
-<button type="button" class="site-sound" id="site-sound" aria-label="Activer le son" aria-pressed="false" title="Son désactivé — cliquer pour activer">🔇</button>
+<div class="dock"><button type="button" class="site-sound" id="site-sound" aria-label="Activer le son" aria-pressed="false" title="Son désactivé — cliquer pour activer">🔇</button><a class="made" href="https://souanptjub.pages.dev/" target="_blank" rel="noopener" title="Créé avec Souanpt HUB — clique pour découvrir" aria-label="Made by Souanpt HUB"><span class="mic">✳</span>Made by <b>Souanpt&nbsp;HUB</b></a></div>
 <script>
 (function(){
   var musicUrl="",clickUrl="https://n7t0-of.github.io/souanpt-stock/files/site-assets/mwwnzeoh3npg-PSP-1.50_system_plugin.rco-snd_option.ogg.mp3";
@@ -537,7 +539,7 @@ html{scrollbar-width:none!important;-ms-overflow-style:none}html::-webkit-scroll
   function fade(to,done){if(!music){if(done)done();return;}cancelAnimationFrame(fadeId);var from=music.volume,start=performance.now();function frame(now){var p=Math.min(1,(now-start)/650);music.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)fadeId=requestAnimationFrame(frame);else if(done)done();}fadeId=requestAnimationFrame(frame);}
   button.addEventListener('click',function(){if(enabled){enabled=false;fade(0,function(){music&&music.pause();});label();return;}if(!goodConnection()){button.title='Son indisponible sur connexion lente ou en économie de données';button.setAttribute('aria-label',button.title);return;}enabled=true;label();if(musicUrl){if(!music){music=new Audio(musicUrl);music.loop=true;music.preload='none';music.volume=0;}music.play().then(function(){fade(.45);}).catch(function(){enabled=false;label();button.title='Lecture bloquée par le navigateur';});}});
   document.addEventListener('click',function(e){
-    if(!enabled||!clickUrl||e.target===button||button.contains(e.target)||!goodConnection()||!e.target.closest('a,button,[role="button"]'))return;
+    if(!enabled||!clickUrl||e.target===button||button.contains(e.target)||!goodConnection()||(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable="true"]')))return;
     var now=performance.now();if(now-lastClickAt<180)return;lastClickAt=now;
     if(!clickSound){clickSound=new Audio(clickUrl);clickSound.preload='none';clickSound.volume=.2;}
     clickSound.pause();clickSound.currentTime=0;clickSound.play().catch(function(){});
@@ -600,6 +602,10 @@ function filterTag(t){
   });
   return false;
 }
+/* 3.30 : lien filtré #tag=… (candidatures) → la grille s'ouvre déjà filtrée sur ce tag. */
+(function(){var m=/^#tag=([^&]+)/.exec(location.hash||'');if(!m)return;var t='';try{t=decodeURIComponent(m[1]).toLocaleLowerCase('fr');}catch(e){return;}
+function go(){filterTag(t);var s=document.getElementById('projects');if(s&&s.scrollIntoView)s.scrollIntoView({block:'start'});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,60);})();
 /* Le fichier public ne contient que les projets effectivement présents sur le
    site. La valeur statique reste visible si le réseau est indisponible. */
 (function(){var els=[].slice.call(document.querySelectorAll('.kpi[data-project-count]'));if(!els.length)return;
